@@ -480,6 +480,16 @@ body.inmap #msg,body.inshop #msg{display:none}
 .goods{bottom:calc(24% - 84px)}
 @keyframes gflash{0%{filter:brightness(1) drop-shadow(0 4px 3px #0007)}25%{filter:brightness(2.1) saturate(1.3) drop-shadow(0 0 14px #fff)}100%{filter:brightness(1) drop-shadow(0 4px 3px #0007)}}
 .gi.flash .jar{animation:gflash .65s ease-out}
+.fl .cry{margin-bottom:18px}
+#failundo,#failbot,#retry{font-size:1rem;padding:12px 14px;white-space:nowrap}
+#failundo:disabled,#failbot:disabled{opacity:.4;filter:grayscale(.5)}
+.frow{flex-wrap:nowrap;gap:8px}
+@media(max-width:380px){#failundo,#failbot,#retry{font-size:.88rem;padding:11px 9px}.frow{gap:6px}}
+#clr:not([hidden])~main #msg{opacity:0!important}
+@keyframes csob2{0%,100%{transform:translate(0,0) rotate(-3.5deg)}25%{transform:translate(-3px,2px) rotate(3.5deg)}50%{transform:translate(0,3px) rotate(-3.5deg) scaleY(.98)}75%{transform:translate(3px,2px) rotate(3.5deg)}}
+#stage.fshow .cb1,#stage.fshow .cb2{animation:csob2 .45s ease-in-out infinite}
+#stage.fshow .cb2{animation-delay:.14s}
+.tr{animation-duration:.85s}
 </style>
 <meta name="theme-color" content="#1a0c10">
 <meta name="mobile-web-app-capable" content="yes">
@@ -495,29 +505,29 @@ body.inmap #msg,body.inshop #msg{display:none}
   <div class="cur l"></div>
   <div class="cur r"></div>
   <div class="val"></div>
-  <div id="tbg"></div><div id="ver">ver 1.01</div>
+  <div id="tbg"></div><div id="ver">ver 1.02</div>
   <div class="ttl"><h2>진원이를 위한<br>물병 게임</h2><div id="prof"><input id="pname" maxlength="8" placeholder="이름을 적어주세요" autocomplete="off"><button type="button" class="b p" id="newp">NEW GAME</button><div id="pmsg"></div><div id="plist"></div></div></div>
   <div class="stg"><h2 id="stgn">스테이지 1</h2></div>
   <div class="fl"><div class="ft">FAIL</div>
 <svg class="cry" viewBox="0 0 260 190" aria-hidden="true">
  <g transform="translate(40 14)"><g class="cb1">
-  <rect x="26" y="0" width="22" height="10" rx="3" fill="#fff"/><rect x="28" y="10" width="18" height="10" fill="#d7e2ee" stroke="#6b7f95" stroke-width="3"/>
-  <path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#9bb4cf" stroke="#5d7490" stroke-width="4"/>
-  <path d="M16 70 Q14 110 16 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5" fill="none"/>
+  <defs><clipPath id="cb1"><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z"/></clipPath><linearGradient id="glcb1" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs><rect x="24" y="-2" width="26" height="11" rx="4" fill="#fff" stroke="#f0c14b" stroke-width="3"/><rect x="28" y="9" width="18" height="12" fill="#ffffffcc" stroke="#ffffff" stroke-width="2"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#ffffff66"/><g clip-path="url(#cb1)"><rect x="0" y="132" width="80" height="39" fill="#4ab3ff"/><rect x="0" y="94" width="80" height="39" fill="#ffd24a"/><rect x="0" y="56" width="80" height="39" fill="#ff7aa8"/><path d="M0 94 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><path d="M0 132 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><rect x="0" y="56" width="80" height="114" fill="url(#glcb1)"/></g><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#cfe6f5" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 70 Q14 110 16 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/>
+  
+  
   <path d="M18 80 L32 86 L18 92M60 80 L46 86 L60 92" stroke="#1f2d3d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M28 110 Q37 100 46 110" stroke="#1f2d3d" stroke-width="4" fill="none" stroke-linecap="round"/>
   <path class="tr t1" d="M22 94 q-5 12 0 18 q5 -6 0 -18z" fill="#8fd6ff"/><path class="tr t2" d="M54 94 q-5 12 0 18 q5 -6 0 -18z" fill="#8fd6ff"/>
  </g>
  </g><g transform="translate(150 28) rotate(-6 40 90)"><g class="cb2">
-  <rect x="26" y="0" width="22" height="10" rx="3" fill="#fff"/><rect x="28" y="10" width="18" height="10" fill="#e3d6f2" stroke="#7a62a0" stroke-width="3"/>
-  <path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#b9a2dd" stroke="#7a62a0" stroke-width="4"/>
-  <path d="M58 70 Q60 110 58 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5" fill="none"/>
+  <defs><clipPath id="cb2"><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z"/></clipPath><linearGradient id="glcb2" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs><rect x="24" y="-2" width="26" height="11" rx="4" fill="#fff" stroke="#f0c14b" stroke-width="3"/><rect x="28" y="9" width="18" height="12" fill="#ffffffcc" stroke="#ffffff" stroke-width="2"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#ffffff66"/><g clip-path="url(#cb2)"><rect x="0" y="132" width="80" height="39" fill="#4cc96b"/><rect x="0" y="94" width="80" height="39" fill="#ff9b3d"/><rect x="0" y="56" width="80" height="39" fill="#a56bff"/><path d="M0 94 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><path d="M0 132 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><rect x="0" y="56" width="80" height="114" fill="url(#glcb2)"/></g><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#cfe6f5" stroke-width="1.6" stroke-linejoin="round"/><path d="M58 70 Q56 110 58 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/>
+  
+  
   <path d="M18 80 L32 86 L18 92M60 80 L46 86 L60 92" stroke="#2b1f3d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M28 112 Q37 102 46 112" stroke="#2b1f3d" stroke-width="4" fill="none" stroke-linecap="round"/>
   <path class="tr t2" d="M22 94 q-5 12 0 18 q5 -6 0 -18z" fill="#8fd6ff"/><path class="tr t1" d="M54 94 q-5 12 0 18 q5 -6 0 -18z" fill="#8fd6ff"/>
  </g></g>
 </svg>
-<p>다시 도전해 볼까요?</p><div class="frow"><button type="button" class="b" id="failundo" hidden>↩ 되돌리기</button><button type="button" class="b" id="failbot" hidden>＋ BOTTLE</button><button type="button" class="b p" id="retry">RETRY</button></div></div>
+<p>다시 도전해 볼까요?</p><div class="frow"><button type="button" class="b" id="failundo">↩ 되돌리기</button><button type="button" class="b" id="failbot">＋ 빈병추가</button><button type="button" class="b p" id="retry">재도전</button></div></div>
 </div>
 <div id="seab"></div>
 <div id="map" aria-label="스테이지 맵"><div id="mapin"></div></div>
@@ -570,17 +580,17 @@ body.inmap #msg,body.inshop #msg{display:none}
 <div id="clr" hidden><div class="ct">CLEAR!</div>
 <svg viewBox="0 0 260 200" aria-hidden="true">
  <g transform="translate(36 18)">
-  <rect x="26" y="0" width="22" height="10" rx="3" fill="#fff"/><rect x="28" y="10" width="18" height="10" fill="#ffd1e1" stroke="#e0457f" stroke-width="3"/>
-  <path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#ff9ec0" stroke="#e0457f" stroke-width="4"/>
-  <path d="M16 70 Q14 110 16 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"/>
+  <defs><clipPath id="ch1"><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z"/></clipPath><linearGradient id="glch1" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs><rect x="24" y="-2" width="26" height="11" rx="4" fill="#fff" stroke="#f0c14b" stroke-width="3"/><rect x="28" y="9" width="18" height="12" fill="#ffffffcc" stroke="#ffffff" stroke-width="2"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#ffffff66"/><g clip-path="url(#ch1)"><rect x="0" y="132" width="80" height="39" fill="#ffd84a"/><rect x="0" y="94" width="80" height="39" fill="#ff8fb8"/><rect x="0" y="56" width="80" height="39" fill="#ffb35c"/><path d="M0 94 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><path d="M0 132 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><rect x="0" y="56" width="80" height="114" fill="url(#glch1)"/></g><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#cfe6f5" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 70 Q14 110 16 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/>
+  
+  
   <path d="M20 84 Q27 76 34 84M44 84 Q51 76 58 84" stroke="#4a1530" stroke-width="4" fill="none" stroke-linecap="round"/>
   <ellipse cx="16" cy="98" rx="8" ry="5" fill="#ff5f8a" opacity=".7"/><ellipse cx="58" cy="98" rx="8" ry="5" fill="#ff5f8a" opacity=".7"/>
   <path d="M30 98 Q39 108 48 98" stroke="#4a1530" stroke-width="4" fill="#fff" stroke-linecap="round"/>
  </g>
  <g transform="translate(138 8) rotate(7 40 90)">
-  <rect x="26" y="0" width="22" height="10" rx="3" fill="#fff"/><rect x="28" y="10" width="18" height="10" fill="#cfe3ff" stroke="#2563eb" stroke-width="3"/>
-  <path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#6fb2ff" stroke="#2563eb" stroke-width="4"/>
-  <path d="M58 70 Q60 110 58 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6" fill="none"/>
+  <defs><clipPath id="ch2"><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z"/></clipPath><linearGradient id="glch2" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs><rect x="24" y="-2" width="26" height="11" rx="4" fill="#fff" stroke="#f0c14b" stroke-width="3"/><rect x="28" y="9" width="18" height="12" fill="#ffffffcc" stroke="#ffffff" stroke-width="2"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#ffffff66"/><g clip-path="url(#ch2)"><rect x="0" y="132" width="80" height="39" fill="#3ecbe8"/><rect x="0" y="94" width="80" height="39" fill="#4cc96b"/><rect x="0" y="56" width="80" height="39" fill="#a56bff"/><path d="M0 94 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><path d="M0 132 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><rect x="0" y="56" width="80" height="114" fill="url(#glch2)"/></g><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#cfe6f5" stroke-width="1.6" stroke-linejoin="round"/><path d="M58 70 Q56 110 58 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/>
+  
+  
   <path d="M20 84 Q27 76 34 84M44 84 Q51 76 58 84" stroke="#10285e" stroke-width="4" fill="none" stroke-linecap="round"/>
   <ellipse cx="16" cy="98" rx="8" ry="5" fill="#ff8fb3" opacity=".7"/><ellipse cx="58" cy="98" rx="8" ry="5" fill="#ff8fb3" opacity=".7"/>
   <path d="M31 99 Q39 106 47 99" stroke="#10285e" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -958,9 +968,22 @@ function canMoveAny(){
 }
 function checkStuck(){
   if(won||lost||busy||solved())return;
-  if(canMoveAny()){var sv=null;try{sv=solve(tubes,rev,H,60000,LKA)}catch(e){}if(!sv||sv.ok||sv.over)return}
+  if(canMoveAny()){var sv=null;try{sv=solve(tubes,rev,H,STUCKLIM,LKA)}catch(e){}if(!sv||sv.ok)return;if(sv.over){deepStuck();return}}
+  stuckNow();
+}
+var STUCKLIM=60000;
+function stuckNow(){
+  if(won||lost||busy)return;
   lost=true;streak=0;sel=-1;stuckFail=true;$("msg").textContent="";draw();
   setTimeout(function(){failShow()},600);
+}
+function deepStuck(){
+  var key=JSON.stringify(tubes)+"#"+rev;
+  setTimeout(function(){
+    if(won||lost||busy||JSON.stringify(tubes)+"#"+rev!==key)return;
+    var r=null;try{r=solve(tubes,rev,H,400000,LKA)}catch(e){}
+    if(r&&!r.ok&&!r.over)stuckNow();
+  },1500);
 }
 function upRev(){var d=tubes.filter(isDone).length;if(H&&rev<H&&d>rev){var pr=rev;rev=Math.min(H,d);opened=[];for(var oi=pr;oi<rev;oi++)opened.push(LKA[oi]);setTimeout(whoosh,80);$("msg").textContent="가려진 병이 열렸어요!"}}
 
@@ -1038,8 +1061,8 @@ function tap(i){
         var gain=false;
         if(gain){undos++;saveUn()}var rw=stageReward();
         $("msg").textContent="클리어! 이동 "+moves+"번"+(gain?" · 되돌리기 +1":"")+rw;
-        jingle();showClear();
-        setTimeout(finishStage,2700);
+        setTimeout(function(){jingle();showClear()},500);
+        setTimeout(finishStage,3200);
       }
       draw();
     });
@@ -1185,8 +1208,8 @@ $("addtube").onclick=function(){
     var gain=false;
     if(gain){undos++;saveUn()}var rw=stageReward();
     $("msg").textContent="클리어! 이동 "+moves+"번"+(gain?" · 되돌리기 +1":"")+rw;
-    jingle();showClear();
-    setTimeout(finishStage,2700);
+    setTimeout(function(){jingle();showClear()},500);
+    setTimeout(finishStage,3200);
   }
   draw();
 };
@@ -1263,7 +1286,7 @@ function failShow(){
   st.classList.add("in");
   setTimeout(function(){
     if(lost){
-      $("failundo").hidden=!(stuckFail&&undos>0&&hist.length);$("failbot").hidden=!(stuckFail&&bottles>0);
+      $("failundo").hidden=false;$("failbot").hidden=false;$("failundo").disabled=!(stuckFail&&undos>0&&hist.length);$("failbot").disabled=!(stuckFail&&bottles>0);
       st.classList.add("fshow");
       cry();
     }
