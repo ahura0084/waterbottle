@@ -490,6 +490,7 @@ body.inmap #msg,body.inshop #msg{display:none}
 #stage.fshow .cb1,#stage.fshow .cb2{animation:csob2 .45s ease-in-out infinite}
 #stage.fshow .cb2{animation-delay:.14s}
 .tr{animation-duration:.85s}
+#stage.fshow~#gshop{z-index:60}
 </style>
 <meta name="theme-color" content="#1a0c10">
 <meta name="mobile-web-app-capable" content="yes">
@@ -505,7 +506,7 @@ body.inmap #msg,body.inshop #msg{display:none}
   <div class="cur l"></div>
   <div class="cur r"></div>
   <div class="val"></div>
-  <div id="tbg"></div><div id="ver">ver 1.06</div>
+  <div id="tbg"></div><div id="ver">ver 1.07</div>
   <div class="ttl"><h2>진원이를 위한<br>물병 게임</h2><div id="prof"><input id="pname" maxlength="8" placeholder="이름을 적어주세요" autocomplete="off"><button type="button" class="b p" id="newp">NEW GAME</button><div id="pmsg"></div><div id="plist"></div></div></div>
   <div class="stg"><h2 id="stgn">스테이지 1</h2></div>
   <div class="fl"><div class="ft">FAIL</div>
@@ -1038,7 +1039,7 @@ function canPour(a,b){
   return !t.length||peek(t)===peek(f);
 }
 function pour(a,b){
-  hist.push({t:copy(tubes),r:rev,ad:added,c:coins});
+  hist.push({t:copy(tubes),r:rev,ad:added});
   var f=tubes[a],t=tubes[b],k=Math.min(run(f),CAP-t.length);
   for(var i=0;i<k;i++){t.push(f.pop())}
   moves++;lastPour={to:b,k:k};snd(k);if(isDone(t)){lastDone=b;chime()}
@@ -1258,7 +1259,7 @@ $("undo").onclick=function(){if(pouring)return;
     undos--;saveUn();
     var u=$("undo");u.classList.remove("spin");void u.offsetWidth;u.classList.add("spin");
     var h=hist.pop();
-    tubes=h.t;rev=h.r;if(typeof h.b==="number"){bottles=h.b;saveBt()}if(typeof h.c==="number"){coins=h.c;showCoins(0)}if(typeof h.ad==="boolean")added=h.ad;
+    tubes=h.t;rev=h.r;if(h.ab){bottles++;saveBt();refreshCnt()}if(typeof h.ad==="boolean")added=h.ad;
     lastPour=null;lost=false;popTone(false);
     $("msg").textContent="되돌렸어요.";
     moves=Math.max(0,moves-1);sel=-1;draw();
@@ -1810,9 +1811,17 @@ function openShop(){
   document.body.classList.add("inshop");
 }
 function closeShop(){document.body.classList.remove("inshop")}
-$("gshop").onclick=function(){if(busy||won||lost)return;try{ac()}catch(e){}transition(openShop,false,true)};
+$("gshop").onclick=function(){if(busy||won)return;try{ac()}catch(e){}if(lost){if(st.classList.contains("fshow"))transition(openShop,true,true);return}transition(openShop,false,true)};
 $("shopbtn").onclick=function(){if(busy)return;try{ac()}catch(e){}transition(openShop,false,true)};
-$("shopback").onclick=function(){if(busy)return;transition(closeShop,false,true)};
+$("shopback").onclick=function(){if(busy)return;
+  if(lost){
+    busy=true;try{if(soundOn&&AC)swoosh()}catch(e){}
+    st.classList.remove("open","gone");void st.offsetWidth;st.classList.add("in");
+    setTimeout(function(){closeShop();
+      $("failundo").hidden=false;$("failbot").hidden=false;$("failundo").disabled=!(stuckFail&&undos>0&&hist.length);$("failbot").disabled=!(stuckFail&&bottles>0);
+      refreshCnt();st.classList.add("fshow");busy=false},690);
+    return}
+  transition(closeShop,false,true)};
 function flashItem(it){var g=document.querySelector('.gi[data-i="'+it+'"]');if(!g)return;g.classList.remove("flash");void g.offsetWidth;g.classList.add("flash");setTimeout(function(){g.classList.remove("flash")},700)}
 function buyItem(it,el){
   item=it;var cost=PRICES[it];flashItem(it);
@@ -1847,7 +1856,7 @@ $("failundo").onclick=function(){if(undos>0&&hist.length)failResume(function(){$
 $("failbot").onclick=function(){if(bottles>0)failResume(function(){$("addbot").onclick()})};
 $("addbot").onclick=function(){if(pouring)return;
   if(bottles<1||won||lost||busy)return;
-  hist.push({t:copy(tubes),r:rev,ad:added,c:coins,b:bottles});
+  hist.push({t:copy(tubes),r:rev,ad:added,ab:true});
   bottles--;saveBt();tubes.push([]);sel=-1;popTone(true);
   $("msg").textContent="빈 물병을 하나 더 놓았어요!";draw();
 };
