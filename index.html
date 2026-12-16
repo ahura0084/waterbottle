@@ -531,17 +531,18 @@ header .info{transform:translateY(32px)}
 
 .info{position:relative}
 .info.stk{visibility:hidden}
-#cdi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);visibility:visible;white-space:nowrap;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;border-radius:20px;background:rgba(255,246,251,.96);color:#c2306f;font:900 16px/1.2 sans-serif;box-shadow:0 3px 12px rgba(120,40,90,.35);pointer-events:auto}
-#cdt2{display:inline-block;animation:cdshk .5s ease-in-out infinite}
-#cdgive{border:0;border-radius:14px;padding:7px 14px;background:linear-gradient(#ff8a8a,#e0485a);color:#fff;font:900 14px/1 sans-serif;box-shadow:0 2px 0 #a52a3a,0 3px 8px rgba(120,40,60,.4);cursor:pointer}
+#cdi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);visibility:visible;white-space:nowrap;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;min-height:42px;box-sizing:border-box;border-radius:21px;background:rgba(255,246,251,.96);color:#c2306f;font:900 16px/1.2 sans-serif;box-shadow:0 3px 12px rgba(120,40,90,.35);pointer-events:auto}
+#cdt2{display:inline-block;line-height:1;position:relative;top:2px;color:#b3175c;font-weight:900;font-size:17px;letter-spacing:-.3px;text-shadow:none!important;-webkit-text-stroke:0!important;-webkit-font-smoothing:antialiased}
+#cdgive{border:0;border-radius:14px;height:30px;padding:0 14px;display:flex;align-items:center;justify-content:center;position:relative;top:-1px;background:linear-gradient(#ff8a8a,#e0485a);color:#fff;font:900 14px/1 sans-serif;box-shadow:0 2px 0 #a52a3a,0 3px 8px rgba(120,40,60,.4);cursor:pointer}
 #cdgive:active{transform:translateY(2px);box-shadow:0 0 0 #a52a3a}
 #cdi[hidden]{display:none}
-@keyframes cdshk{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-4px,0) rotate(-3deg)}35%{transform:translate(4px,0) rotate(3deg)}55%{transform:translate(-3px,0) rotate(-2deg)}75%{transform:translate(3px,0) rotate(2deg)}}
+#cdt2.sk{animation:cdshk .6s steps(1,end) 1}
+@keyframes cdshk{0%{transform:translateX(0)}20%{transform:translateX(-2px)}40%{transform:translateX(2px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
 
 #cdw{position:fixed;left:50%;top:640px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;white-space:nowrap;pointer-events:none;--p:100%}
 #cdw[hidden]{display:none}
-#cdw .ring{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#ff7fb0 0 var(--p),rgba(255,255,255,.55) var(--p) 100%);box-shadow:0 4px 14px rgba(120,40,90,.35)}
-#cdw .ring i{width:62px;height:62px;border-radius:50%;background:#fff6fb;display:flex;align-items:center;justify-content:center;font:900 36px/1 sans-serif;font-style:normal;color:#e0488f}
+#cdw .ring{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#ff7fb0 0 var(--p),rgba(255,255,255,.55) var(--p) 100%);box-shadow:0 4px 14px rgba(120,40,90,.35)}
+#cdw .ring i{width:46px;height:46px;border-radius:50%;background:#fff6fb;display:flex;align-items:center;justify-content:center;font:900 26px/1 sans-serif;font-style:normal;color:#e0488f}
 #cdw p{margin:0;padding:8px 14px;border-radius:18px;background:rgba(255,246,251,.95);color:#8a2a63;font:800 14px/1.35 sans-serif;box-shadow:0 3px 10px rgba(120,40,90,.3);text-align:center}
 body.inmap #cdw,body.inshop #cdw{display:none}
 #undo:not(:disabled),#addbot:not(:disabled){transition:box-shadow .2s}
@@ -607,7 +608,7 @@ body.stkon #undo:not(:disabled),body.stkon #addbot:not(:disabled){box-shadow:0 0
   <div class="cur l"></div>
   <div class="cur r"></div>
   <div class="val"></div>
-  <div id="tbg"></div><div id="ver">ver 1.12</div>
+  <div id="tbg"></div><div id="ver">ver 1.13</div>
   <div class="ttl"><h2>진원이를 위한<br>물병 게임</h2><div id="prof"><input id="pname" maxlength="8" placeholder="이름을 적어주세요" autocomplete="off"><button type="button" class="b p" id="newp">NEW GAME</button><div id="pmsg"></div><div id="plist"></div></div></div>
   <div class="stg"><h2 id="stgn">스테이지 1</h2></div>
   <div class="fl"><div class="ft">FAIL</div>
@@ -1158,6 +1159,12 @@ function checkStuck(){
   stuckNow();
 }
 var STUCKLIM=60000;
+function cdAfterMove(){
+  var ok=false;
+  if(solved())ok=true;
+  else if(canMoveAny()){var sv=null;try{sv=solve(tubes,rev,H,STUCKLIM,LKA)}catch(e){}if(sv&&sv.ok)ok=true}
+  if(ok){stopCd();lost=false;stuckFail=false;refreshCnt()}
+}
 function stuckNow(){
   if(won||lost||busy)return;
   lost=true;streak=0;sel=-1;stuckFail=true;$("msg").textContent="";draw();
@@ -1251,8 +1258,8 @@ function animPour(a,b,cb){
   },640*K);
 }
 function tap(i){
-  if(pouring&&!won&&!lost&&!busy){if(tapQ.length<8)tapQ.push(i);return}
-  if(won||lost||busy||pouring){tapQ.length=0;return}
+  if(pouring&&!won&&(!lost||cdOn)&&!busy){if(tapQ.length<8)tapQ.push(i);return}
+  if(won||(lost&&!cdOn)||busy||pouring){tapQ.length=0;return}
   if(locked(i)){buzz();return}
   if(sel<0){
     if(tubes[i].length){sel=i;popTone(true)}
@@ -1261,7 +1268,7 @@ function tap(i){
   }else if(canPour(sel,i)){
     var from=sel;sel=-1;
     animPour(from,i,function(){
-      pour(from,i);upRev();setTimeout(checkStuck,1000);
+      pour(from,i);upRev();if(cdOn)cdAfterMove();setTimeout(checkStuck,1000);
       if(solved()){
         won=true;streak++;clearGift();
         var gain=false;
@@ -2026,7 +2033,7 @@ $("mface").addEventListener("click",function(){
 });
 
 var cdOn=false,cdLeft=0,cdTick=null,cdTotal=60,cdWig=0;
-function cdPlace(){try{var r=$("undo").getBoundingClientRect();$("cdw").style.top=Math.max(120,r.top-92)+"px"}catch(e){}}
+function cdPlace(){try{var r=$("cdi").getBoundingClientRect();$("cdw").style.top=Math.max(60,r.top-64)+"px"}catch(e){}}
 function cdText(){var hasU=undos>0&&hist.length,hasB=bottles>0;$("cdt2").textContent=(hasU||hasB)?"막혔어요! 아이템을 써보세요":"막혔어요! 상점에서 아이템을 사세요"}
 function cdDraw(){$("cdn").textContent=cdLeft;$("cdw").style.setProperty("--p",(cdLeft/cdTotal*100)+"%");cdText()}
 $("cdgive").onclick=function(){if(!cdOn||busy)return;stopCd();failShow()};
@@ -2041,7 +2048,7 @@ function startCd(){
     cdLeft--;cdWig++;
     if(cdLeft<=0){var go=true;stopCd();go&&failShow();return}
     cdDraw();
-    if(cdWig>=10){cdWig=0;var a=[$("undo"),$("addbot")];a.forEach(function(b){if(!b.disabled){b.classList.remove("dg");void b.offsetWidth;b.classList.add("dg")}});try{if(soundOn&&AC)popTone(true)}catch(e){}}
+    if(cdWig>=10){cdWig=0;var tx=$("cdt2");tx.classList.remove("sk");void tx.offsetWidth;tx.classList.add("sk");var a=[$("undo"),$("addbot")];a.forEach(function(b){if(!b.disabled){b.classList.remove("dg");void b.offsetWidth;b.classList.add("dg")}});try{if(soundOn&&AC)popTone(true)}catch(e){}}
   },1000);
 }
 function stopCd(){
