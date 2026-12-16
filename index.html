@@ -488,8 +488,101 @@ body.inmap #msg,body.inshop #msg{display:none}
 #rwd:not([hidden])~main #msg,#clr:not([hidden])~main #msg{opacity:0!important}
 @keyframes csob2{0%,100%{transform:translate(0,0) rotate(-3.5deg)}25%{transform:translate(-3px,2px) rotate(3.5deg)}50%{transform:translate(0,3px) rotate(-3.5deg) scaleY(.98)}75%{transform:translate(3px,2px) rotate(3.5deg)}}
 #stage.fshow .cb1,#stage.fshow .cb2{animation:csob2 .45s ease-in-out infinite}
+@keyframes tgw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.18)}}
+.tg{transform-box:fill-box;transform-origin:50% 0;animation:tgw .5s ease-in-out infinite}
 #stage.fshow .cb2{animation-delay:.14s}
 .tr{animation-duration:.85s}
+#tease{text-wrap:balance}
+#tease{opacity:0;position:fixed;left:50%;top:50%;z-index:8;transform:translate(-50%,0);max-width:236px;margin:0;padding:11px 16px;border-radius:20px;background:#fff;color:#5a1f4a;border:3px solid #ff8fc0;font:900 .98rem/1.35 sans-serif;text-align:center;text-wrap:balance;box-shadow:0 5px 14px #0007;pointer-events:none}
+#tease::before{content:"";position:absolute;left:50%;top:-14px;width:18px;height:18px;background:#fff;border-left:3px solid #ff8fc0;border-top:3px solid #ff8fc0;transform:translateX(-50%) rotate(45deg);border-radius:4px 0 0 0}
+#tease.pop{animation:tzpop .5s cubic-bezier(.3,1.6,.5,1) both,tzwob 1.1s .5s ease-in-out infinite}
+@keyframes tzpop{0%{transform:translate(-50%,0) scale(.3);opacity:0}100%{transform:translate(-50%,0) scale(1);opacity:1}}
+#tease.pop{opacity:1}
+@keyframes tzwob{0%,100%{transform:translate(-50%,0) rotate(-1.5deg)}50%{transform:translate(-50%,0) rotate(1.5deg)}}
+
+/* 금화 표시: 왼쪽 열 (랭킹 위) */
+#gold{position:fixed;z-index:45;display:flex;pointer-events:none;left:12px;top:calc(88px + env(safe-area-inset-top,0px));height:50px;min-width:92px;box-sizing:border-box;padding:0 16px 0 12px;gap:6px;flex-direction:row;align-items:center;justify-content:flex-start;border-radius:25px;border:3px solid #d4a72c;background:#000a;color:#ffe9a8;font-weight:700;line-height:1;box-shadow:0 3px 10px #0005}
+#gold #gi{font-size:1.6rem;line-height:1}
+#gold b{font-size:1.5rem;line-height:1;color:#ffe9a8;font-variant-numeric:tabular-nums}
+#gold[data-d="5"] b{font-size:1.3rem}
+#gold[data-d="6"] b{font-size:1.15rem}
+#gold[data-d="6"]{padding:0 12px 0 10px}
+#gold.chg #gi{animation:hb .22s}
+#gold.hit{animation:chit .6s}
+#rbtn{top:calc(150px + env(safe-area-inset-top,0px))!important}
+#coins{padding:0 12px!important;gap:3px!important}
+#coins #ci{font-size:1.55rem!important}
+#coins b{font-size:1.85rem!important;margin-left:2px!important}
+#coins.mxh b{font-size:1.3rem!important}
+#coins small{font-size:.58rem!important;margin-left:4px!important}
+header .info{transform:translateY(32px)}
+.goods{gap:12px!important;left:10px!important}
+.goods .jar,.goods .jar.tall{width:60px!important;height:136px!important}
+.goods .gi .pr{font-size:1.45rem!important;-webkit-text-stroke:5px #4a2c00}
+#shop .bub,.bub{top:calc(160px + env(safe-area-inset-top,0px))!important}
+
+.info{position:relative}
+.info.stk{visibility:hidden}
+#cdi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);visibility:visible;white-space:nowrap;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;border-radius:20px;background:rgba(255,246,251,.96);color:#c2306f;font:900 16px/1.2 sans-serif;box-shadow:0 3px 12px rgba(120,40,90,.35);pointer-events:auto}
+#cdt2{display:inline-block;animation:cdshk .5s ease-in-out infinite}
+#cdgive{border:0;border-radius:14px;padding:7px 14px;background:linear-gradient(#ff8a8a,#e0485a);color:#fff;font:900 14px/1 sans-serif;box-shadow:0 2px 0 #a52a3a,0 3px 8px rgba(120,40,60,.4);cursor:pointer}
+#cdgive:active{transform:translateY(2px);box-shadow:0 0 0 #a52a3a}
+#cdi[hidden]{display:none}
+@keyframes cdshk{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-4px,0) rotate(-3deg)}35%{transform:translate(4px,0) rotate(3deg)}55%{transform:translate(-3px,0) rotate(-2deg)}75%{transform:translate(3px,0) rotate(2deg)}}
+
+#cdw{position:fixed;left:50%;top:640px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:12px;white-space:nowrap;pointer-events:none;--p:100%}
+#cdw[hidden]{display:none}
+#cdw .ring{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#ff7fb0 0 var(--p),rgba(255,255,255,.55) var(--p) 100%);box-shadow:0 4px 14px rgba(120,40,90,.35)}
+#cdw .ring i{width:62px;height:62px;border-radius:50%;background:#fff6fb;display:flex;align-items:center;justify-content:center;font:900 36px/1 sans-serif;font-style:normal;color:#e0488f}
+#cdw p{margin:0;padding:8px 14px;border-radius:18px;background:rgba(255,246,251,.95);color:#8a2a63;font:800 14px/1.35 sans-serif;box-shadow:0 3px 10px rgba(120,40,90,.3);text-align:center}
+body.inmap #cdw,body.inshop #cdw{display:none}
+#undo:not(:disabled),#addbot:not(:disabled){transition:box-shadow .2s}
+.dg{animation:dgl 1.2s ease-in-out}
+@keyframes dgl{0%,100%{transform:rotate(0)}10%{transform:rotate(-14deg) translateY(-6px)}25%{transform:rotate(12deg) translateY(-8px)}40%{transform:rotate(-10deg) translateY(-5px)}55%{transform:rotate(8deg) translateY(-3px)}70%{transform:rotate(-5deg)}85%{transform:rotate(3deg)}}
+body.stkon #undo:not(:disabled),body.stkon #addbot:not(:disabled){box-shadow:0 0 0 4px #ffd23f,0 0 16px 5px rgba(255,210,63,.75)}
+
+.fl .cry.cat{width:min(72vw,282px)}
+.hd2{transform-box:fill-box;transform-origin:50% 100%;animation:hd2 .55s ease-in-out infinite alternate}
+@keyframes hd2{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}
+.tg3{transform-box:fill-box;transform-origin:50% 0;animation:tg3 .45s ease-in-out infinite alternate}
+@keyframes tg3{from{transform:rotate(-9deg) scaleY(.82)}to{transform:rotate(9deg) scaleY(1.08)}}
+.pw{transform-box:fill-box;transform-origin:50% 50%;animation:pw .3s ease-in-out infinite alternate}
+@keyframes pw{from{transform:translate(0,-2px) rotate(-6deg)}to{transform:translate(2px,3px) rotate(6deg)}}
+.wv{transform-box:view-box;transform-origin:88px 228px;animation:wv .26s ease-in-out infinite alternate}
+@keyframes wv{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.tl2{transform-box:fill-box;transform-origin:0 100%;animation:tl2 .5s ease-in-out infinite alternate}
+@keyframes tl2{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+.ml{animation:mlf .35s steps(2) infinite}
+@keyframes mlf{50%{opacity:.25}}
+.bw2{transform-box:fill-box;transform-origin:50% 100%;animation:bwob2 .55s ease-in-out infinite}
+
+#stage:not(.fcat) .cry.cat{display:none}
+#stage.fcat .cry.bot{display:none}
+.fl .cry.cat{width:min(68vw,266px)}
+.bw2{transform-box:fill-box;transform-origin:50% 100%;animation:bwob2 .5s ease-in-out infinite}
+@keyframes bwob2{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-4px)}}
+.arm{transform-box:view-box}
+.al{transform-origin:16px 48px;transform-box:view-box;animation:wl .22s ease-in-out infinite alternate}
+.ar{transform-origin:44px 48px;transform-box:view-box;animation:wr .22s ease-in-out infinite alternate}
+@keyframes wl{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
+@keyframes wr{from{transform:rotate(14deg)}to{transform:rotate(-10deg)}}
+.hd{transform-box:fill-box;transform-origin:50% 100%;animation:hd .5s ease-in-out infinite alternate}
+@keyframes hd{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}
+
+.fl .cry.big{width:min(60vw,236px)}
+.cry.big .cb1{animation:none!important}
+#stage.fshow .cry.big .cb1{animation:none}
+.bw{transform-box:fill-box;transform-origin:50% 100%;animation:bwob 1.3s ease-in-out infinite}
+@keyframes bwob{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
+.tg2{transform-box:fill-box;transform-origin:50% 0;animation:tg2 .7s ease-in-out infinite}
+@keyframes tg2{0%,100%{transform:scaleY(.55) rotate(0)}30%{transform:scaleY(1.15) rotate(-9deg)}60%{transform:scaleY(1.2) rotate(9deg)}}
+.mo{transform-box:fill-box;transform-origin:50% 0;animation:mo .7s ease-in-out infinite}
+@keyframes mo{0%,100%{transform:scaleY(.7)}30%,60%{transform:scaleY(1.2)}}
+.wk{transform-box:fill-box;transform-origin:50% 50%;animation:wk 1.4s ease-in-out infinite}
+@keyframes wk{0%,70%,100%{transform:scaleY(1)}80%{transform:scaleY(.2)}}
+.mr{transform-box:fill-box;transform-origin:50% 50%;animation:mr .7s ease-in-out infinite}
+@keyframes mr{0%,100%{transform:scale(.9) rotate(12deg)}50%{transform:scale(1.15) rotate(6deg)}}
+
 #stage.fshow~#gshop{z-index:60}
 </style>
 <meta name="theme-color" content="#1a0c10">
@@ -506,29 +599,43 @@ body.inmap #msg,body.inshop #msg{display:none}
   <div class="cur l"></div>
   <div class="cur r"></div>
   <div class="val"></div>
-  <div id="tbg"></div><div id="ver">ver 1.07</div>
+  <div id="tbg"></div><div id="ver">ver 1.10</div>
   <div class="ttl"><h2>진원이를 위한<br>물병 게임</h2><div id="prof"><input id="pname" maxlength="8" placeholder="이름을 적어주세요" autocomplete="off"><button type="button" class="b p" id="newp">NEW GAME</button><div id="pmsg"></div><div id="plist"></div></div></div>
   <div class="stg"><h2 id="stgn">스테이지 1</h2></div>
   <div class="fl"><div class="ft">FAIL</div>
-<svg class="cry" viewBox="0 0 260 190" aria-hidden="true">
- <g transform="translate(40 14)"><g class="cb1">
+<svg class="cry big bot" viewBox="0 0 260 360" aria-hidden="true"><g class="bw"><g transform="translate(130 6) scale(2.1) translate(-37 0)"><g class="cb1">
   <defs><clipPath id="cb1"><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z"/></clipPath><linearGradient id="glcb1" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs><rect x="24" y="-2" width="26" height="11" rx="4" fill="#fff" stroke="#f0c14b" stroke-width="3"/><rect x="28" y="9" width="18" height="12" fill="#ffffffcc" stroke="#ffffff" stroke-width="2"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#ffffff66"/><g clip-path="url(#cb1)"><rect x="0" y="132" width="80" height="39" fill="#4ab3ff"/><rect x="0" y="94" width="80" height="39" fill="#ffd24a"/><rect x="0" y="56" width="80" height="39" fill="#ff7aa8"/><path d="M0 94 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><path d="M0 132 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><rect x="0" y="56" width="80" height="114" fill="url(#glcb1)"/></g><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#cfe6f5" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 70 Q14 110 16 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/>
   
   
-  <path d="M18 80 L32 86 L18 92M60 80 L46 86 L60 92" stroke="#1f2d3d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M28 110 Q37 100 46 110" stroke="#1f2d3d" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path class="tr t1" d="M22 94 q-5 12 0 18 q5 -6 0 -18z" fill="#8fd6ff"/><path class="tr t2" d="M54 94 q-5 12 0 18 q5 -6 0 -18z" fill="#8fd6ff"/>
- </g>
- </g><g transform="translate(150 28) rotate(-6 40 90)"><g class="cb2">
-  <defs><clipPath id="cb2"><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z"/></clipPath><linearGradient id="glcb2" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs><rect x="24" y="-2" width="26" height="11" rx="4" fill="#fff" stroke="#f0c14b" stroke-width="3"/><rect x="28" y="9" width="18" height="12" fill="#ffffffcc" stroke="#ffffff" stroke-width="2"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="#ffffff66"/><g clip-path="url(#cb2)"><rect x="0" y="132" width="80" height="39" fill="#4cc96b"/><rect x="0" y="94" width="80" height="39" fill="#ff9b3d"/><rect x="0" y="56" width="80" height="39" fill="#a56bff"/><path d="M0 94 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><path d="M0 132 H80" stroke="#fff" stroke-width="1.6" opacity=".55"/><rect x="0" y="56" width="80" height="114" fill="url(#glcb2)"/></g><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M28 20 L46 20 C46 30 68 34 68 56 L68 150 Q68 170 50 170 L24 170 Q6 170 6 150 L6 56 C6 34 28 30 28 20Z" fill="none" stroke="#cfe6f5" stroke-width="1.6" stroke-linejoin="round"/><path d="M58 70 Q56 110 58 150" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/>
-  
-  
-  <path d="M18 80 L32 86 L18 92M60 80 L46 86 L60 92" stroke="#2b1f3d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M28 112 Q37 102 46 112" stroke="#2b1f3d" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path class="tr t2" d="M22 94 q-5 12 0 18 q5 -6 0 -18z" fill="#8fd6ff"/><path class="tr t1" d="M54 94 q-5 12 0 18 q5 -6 0 -18z" fill="#8fd6ff"/>
- </g></g>
-</svg>
-<p>다시 도전해 볼까요?</p><div class="frow"><button type="button" class="b" id="failundo">↩ 되돌리기</button><button type="button" class="b" id="failbot">＋ 빈병추가</button><button type="button" class="b p" id="retry">재도전</button></div></div>
+  <circle cx="25" cy="86" r="5.2" fill="#1f2d3d"/><circle cx="26.8" cy="84.2" r="1.8" fill="#fff"/>
+  <path class="wk" d="M45 88 Q53 78 62 88" stroke="#1f2d3d" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <circle cx="14" cy="99" r="6" fill="#ff8fb0" opacity=".75"/><circle cx="60" cy="99" r="6" fill="#ff8fb0" opacity=".75"/>
+  <path class="mo" d="M22 101 Q37 117 52 101 Z" fill="#7a1f3d" stroke="#1f2d3d" stroke-width="3.2" stroke-linejoin="round"/>
+  <g class="tg2"><path d="M29 106 L45 106 L45 126 Q37 142 29 126 Z" fill="#ff6b8a" stroke="#c23b66" stroke-width="2.4" stroke-linejoin="round"/><path d="M37 108 L37 128" stroke="#c23b66" stroke-width="2" stroke-linecap="round"/></g>
+ </g></g></g></g><text class="mr" x="215" y="70" font-size="34" font-weight="900" fill="#fff" stroke="#e0488f" stroke-width="6" paint-order="stroke" text-anchor="middle" transform="rotate(12 215 70)">메롱~</text></svg><svg class="cry big cat" viewBox="0 0 260 280" aria-hidden="true"><defs><filter id="so" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#so)"><g class="bw2">
+<ellipse cx="96" cy="258" rx="17" ry="9" fill="#f6b45c" stroke="#7a4a22" stroke-width="3"/><ellipse cx="164" cy="258" rx="17" ry="9" fill="#f6b45c" stroke="#7a4a22" stroke-width="3"/>
+<path class="tl2" d="M168 232 Q214 232 206 190 Q203 176 190 184" fill="none" stroke="#7a4a22" stroke-width="17" stroke-linecap="round"/><path class="tl2" d="M168 232 Q214 232 206 190 Q203 176 190 184" fill="none" stroke="#f2a24a" stroke-width="11" stroke-linecap="round"/>
+<ellipse cx="130" cy="226" rx="42" ry="36" fill="#f6b45c" stroke="#7a4a22" stroke-width="3"/><ellipse cx="130" cy="236" rx="23" ry="21" fill="#fff2dd"/>
+<g class="hd2">
+<path d="M52 98 L56 28 L108 66Z" fill="#f6b45c" stroke="#7a4a22" stroke-width="3" stroke-linejoin="round"/><path d="M208 98 L204 28 L152 66Z" fill="#f6b45c" stroke="#7a4a22" stroke-width="3" stroke-linejoin="round"/><path d="M63 82 L65 46 L92 66Z" fill="#ffb3c8"/><path d="M197 82 L195 46 L168 66Z" fill="#ffb3c8"/>
+<ellipse cx="130" cy="132" rx="96" ry="80" fill="#f6b45c" stroke="#7a4a22" stroke-width="3"/>
+<path d="M130 58 L130 82M100 62 L106 82M160 62 L154 82" stroke="#d98a34" stroke-width="6" stroke-linecap="round"/>
+<path d="M62 118 L94 128 L62 138" stroke="#2b1a1a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="172" cy="124" rx="17" ry="19" fill="#fff" stroke="#2b1a1a" stroke-width="3.5"/><circle cx="178" cy="124" r="9" fill="#2b1a1a"/><circle cx="181" cy="120" r="3" fill="#fff"/>
+<path d="M152 140 Q172 160 192 140 Q172 150 152 140Z" fill="#ff7a9a" stroke="#c23b66" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="62" cy="152" rx="17" ry="11" fill="#ff8fb0" opacity=".85"/><ellipse cx="200" cy="168" rx="16" ry="10" fill="#ff8fb0" opacity=".85"/>
+<path d="M56 148 L62 156M66 146 L72 154M194 164 L200 172M204 162 L210 170" stroke="#e0457f" stroke-width="2" stroke-linecap="round"/>
+<path d="M120 150 L140 150 L130 160Z" fill="#e0457f" stroke="#a02a5a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M108 168 Q130 160 152 168 Q130 190 108 168Z" fill="#7a1f3d" stroke="#2b1a1a" stroke-width="3.5" stroke-linejoin="round"/>
+<g class="tg3"><path d="M116 172 Q112 214 134 218 Q152 214 146 172 Z" fill="#ff6b8a" stroke="#c23b66" stroke-width="3.2" stroke-linejoin="round"/><path d="M131 178 Q133 196 131 208" stroke="#c23b66" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g class="pw"><ellipse cx="182" cy="150" rx="19" ry="17" fill="#f6b45c" stroke="#7a4a22" stroke-width="3"/><path d="M174 143 L174 152M182 141 L182 152M190 143 L190 152" stroke="#d98a34" stroke-width="2.6" stroke-linecap="round"/></g>
+</g>
+<g class="wv"><path d="M88 228 Q40 210 38 170" stroke="#7a4a22" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M88 228 Q40 210 38 170" stroke="#f6b45c" stroke-width="16" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="152" rx="19" ry="21" fill="#f6b45c" stroke="#7a4a22" stroke-width="3"/><path d="M28 140 L28 152M36 137 L36 152M44 140 L44 152" stroke="#d98a34" stroke-width="2.6" stroke-linecap="round"/></g>
+</g></g>
+<g class="ml"><path d="M18 78 L36 70M12 96 L32 92M18 114 L34 116" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 78 L36 70M12 96 L32 92M18 114 L34 116" stroke="#555" stroke-width="2" stroke-linecap="round"/></g>
+<text class="mr" x="130" y="34" font-size="40" font-weight="900" fill="#fff" stroke="#2b2b2b" stroke-width="7" paint-order="stroke" stroke-linejoin="round" text-anchor="middle">메-롱~</text></svg>
+<p id="tease">또 졌네? 다시 해볼래?</p><div class="frow"><button type="button" class="b" id="failundo">↩ 되돌리기</button><button type="button" class="b" id="failbot">＋ 빈병추가</button><button type="button" class="b p" id="retry">재도전</button></div></div>
 </div>
 <div id="seab"></div>
 <div id="map" aria-label="스테이지 맵"><div id="mapin"></div></div>
@@ -536,7 +643,7 @@ body.inmap #msg,body.inshop #msg{display:none}
   <button type="button" class="back" id="shopback" aria-label="뒤로가기">←</button>
   <div id="scene">
     <div class="awn"></div>
-    <div class="bub" id="bub">어서 오게! 되돌리기 하나에 하트 5개라네.</div>
+    <div class="bub" id="bub">어서 오게! 되돌리기 하나에 금화 5개라네.</div>
     <svg id="merch" viewBox="0 0 200 270" aria-hidden="true">
       <path d="M22 270 L36 160 Q100 126 164 160 L178 270Z" fill="#d9622b"/>
       <path d="M68 146 Q100 168 132 146 L140 270 L60 270Z" fill="#f2b93b"/>
@@ -571,7 +678,7 @@ body.inmap #msg,body.inshop #msg{display:none}
   </div>
 </div>
 <button type="button" id="gshop"><i>🛒</i><span class="ov">SHOP</span></button><button type="button" id="dare" class="wait">🐾 도전!</button><button type="button" id="shopbtn"><i>🛒</i><span class="ov">SHOP</span></button>
-<div id="coins" aria-label="사랑표"><span class="ci" id="ci">💗</span><b id="cn">0</b><span id="cplus"></span></div><button type="button" id="gear" aria-label="설정">⚙️</button>
+<div id="gold" aria-label="금화"><span id="gi">🪙</span><b id="gn">0</b></div><div id="coins" aria-label="하트"><span class="ci" id="ci">💗</span><b id="cn">10</b><small id="ct"></small><span id="cplus"></span></div><button type="button" id="gear" aria-label="설정">⚙️</button>
 <div id="setm" hidden><div class="sp"><h3 id="seth">설정</h3>
 <div class="srow"><span>소리</span><button type="button" class="b" id="snd" aria-label="소리 끄기"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="#ffd60a"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <div class="srow vrow"><span>🔊 효과음</span><input type="range" id="sfxv" min="0" max="100" step="5" aria-label="효과음 크기"></div>
@@ -641,7 +748,7 @@ body.inmap:not(.inshop) #rbtn{display:block}
 </svg></div>
 <div id="season"></div><button type="button" id="tomap" aria-label="맵으로"><i>🌍</i><span class="ov">MAIN</span></button><div id="toast"></div>
 <main>
-<header><div class="info">레벨 <span id="lv">1</span> · 이동 <span id="mv">0</span></div></header>
+<header><div class="info">레벨 <span id="lv">1</span> · 이동 <span id="mv">0</span><span id="cdi" hidden><span id="cdt2"></span><button type="button" id="cdgive">포기</button></span></div></header>
 <div id="board"></div>
 <div class="bar">
 <button type="button" class="b" id="undo" disabled aria-label="되돌리기"><svg viewBox="0 0 60 76" width="20" height="26" aria-hidden="true"><rect x="19" y="2" width="22" height="9" rx="3" fill="#fff"/><path d="M22 11h16v6c0 5 14 6 14 20v28q0 8-8 8H16q-8 0-8-8V37c0-14 14-15 14-20z" fill="#ffffff33" stroke="#f3e9d2" stroke-width="4"/><g transform="translate(17 32) scale(1.1)" fill="none" stroke="#ff5f9a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4.5L20 15"/><path d="M20 20v-5h-5"/></g></svg><span id="ucnt">0</span></button>
@@ -649,6 +756,7 @@ body.inmap:not(.inshop) #rbtn{display:block}
 <button type="button" class="b" id="addtube" hidden style="display:none" aria-label="내따랑! 클리어를 위한 다음 수 자동 이동" title="클리어할 수 있는 다음 수를 한 번 옮겨줘요">내따랑!</button>
 <button type="button" class="b" id="reset">RESTART</button>
 </div>
+<div id="cdw" hidden><div class="ring"><i id="cdn">60</i></div></div>
 <div id="msg" aria-live="polite">병을 눌러 고른 뒤, 따를 병을 누르세요.</div>
 <div class="bar"><button type="button" class="b p" id="next" hidden>NEXT</button></div>
 <div id="cmsg"></div>
@@ -661,16 +769,45 @@ var CAP=4,VOL=1.45,level=1,tubes=[],start=[],hist=[],sel=-1,moves=0,added=false,
 function saveUn(){try{localStorage.setItem(pk("undos"),undos)}catch(e){}}try{coins=parseInt(localStorage.getItem(pk("coins")))||0}catch(e){}
 var shown=coins;
 function saveCoins(){try{localStorage.setItem(pk("coins"),coins)}catch(e){}}
-function showCoins(gain){shown=coins;$("cn").textContent=coins;saveCoins()}
+function showCoins(gain){shown=coins;$("gn").textContent=coins;saveCoins()}
 function heartTone(i,n){if(!soundOn)return;try{ac();var st=AC.currentTime,sc=[1046.5,1174.66,1318.51,1567.98,1760,2093],f=sc[Math.min(i,5)]*(i===n-1?1.0:1);var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(f,st);g.gain.setValueAtTime(0.0008,st);g.gain.linearRampToValueAtTime(amp(i===n-1?0.12:0.08),st+0.012);g.gain.exponentialRampToValueAtTime(0.0005,st+(i===n-1?0.7:0.18));o.connect(g);g.connect(SFXOUT());o.start(st);o.stop(st+0.75)}catch(e){}}
+
+var HPMAX=10,HPMS=60000,hp=10,hpt=0;
+function hpSave(){try{localStorage.setItem(pk("hp"),hp);localStorage.setItem(pk("hpt"),hpt)}catch(e){}}
+function hpFmt(ms){var s=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(s/60);s=s%60;return m+":"+(s<10?"0":"")+s}
+function hpShow(){try{$("cn").textContent=(hp>=HPMAX?"MAX":hp);$("coins").classList.toggle("mxh",hp>=HPMAX);$("ct").textContent=(hp<HPMAX&&hpt)?hpFmt(HPMS-(Date.now()-hpt)):"";$("coins").classList.toggle("lowhp",hp<1)}catch(e){}}
+function hpSync(){
+  if(hp<HPMAX&&hpt){var n=Math.floor((Date.now()-hpt)/HPMS);if(n>0){hp=Math.min(HPMAX,hp+n);hpt=hp>=HPMAX?0:hpt+n*HPMS;hpSave()}}
+  if(hp>=HPMAX){hp=HPMAX;hpt=0}
+  hpShow();
+}
+function hpLoad(){var a=null,t=null;try{a=localStorage.getItem(pk("hp"));t=localStorage.getItem(pk("hpt"))}catch(e){}
+  hp=(a===null)?HPMAX:Math.max(0,Math.min(HPMAX,parseInt(a)||0));hpt=parseInt(t)||0;if(hp<HPMAX&&!hpt)hpt=Date.now();hpSync();hpSave()}
+function hpUse(){
+  hpSync();
+  if(hp<1){var c=$("coins");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");try{popTone(false)}catch(e){}
+    toast("💗 하트가 없어요! "+hpFmt(HPMS-(Date.now()-hpt))+" 뒤 충전 · 상점에서 금화 5개로 살 수 있어요");return false}
+  if(hp>=HPMAX)hpt=Date.now();
+  hp--;hpSave();hpShow();var b=$("coins");b.classList.remove("chg");void b.offsetWidth;b.classList.add("chg");return true;
+}
+function gainHeart(ox,oy){
+  var box=$("coins"),tgt=box.getBoundingClientRect();
+  var h=document.createElement("span");h.className="fh";h.textContent="💗";
+  var sx=ox!=null?ox:innerWidth/2,sy=oy!=null?oy:innerHeight*.55;
+  h.style.left=sx+"px";h.style.top=sy+"px";document.body.appendChild(h);
+  setTimeout(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){h.style.transform="translate("+(tgt.left+14-sx)+"px,"+(tgt.top+8-sy)+"px) scale(.5)";h.style.opacity=".2"})})},650);
+  setTimeout(function(){hpSync();if(hp<HPMAX){hp++;if(hp>=HPMAX)hpt=0;hpSave()}hpShow();box.classList.remove("chg");void box.offsetWidth;box.classList.add("chg");try{heartTone(0,1)}catch(e){}},1300);
+  setTimeout(function(){h.remove()},1400);
+}
+setInterval(hpSync,1000);
 function gainCoins(n,ox,oy){
   coins+=n;saveCoins();
-  var box=$("coins"),tgt=box.getBoundingClientRect();
+  var box=$("gold"),tgt=box.getBoundingClientRect();
   for(var i=0;i<n;i++)(function(i){setTimeout(function(){
-    shown=Math.min(coins,shown+1);$("cn").textContent=shown;
+    shown=Math.min(coins,shown+1);$("gn").textContent=shown;
     box.classList.remove("chg");void box.offsetWidth;box.classList.add("chg");
     heartTone(i,n);
-    var h=document.createElement("span");h.className="fh";h.textContent="💗";
+    var h=document.createElement("span");h.className="fh";h.textContent="🪙";
     var sx=(ox!=null?ox:innerWidth/2)+(i-(n-1)/2)*(n>6?14:26),sy=(oy!=null?oy:innerHeight*0.55);
     h.style.left=sx+"px";h.style.top=sy+"px";document.body.appendChild(h);
     requestAnimationFrame(function(){requestAnimationFrame(function(){h.style.transform="translate("+(tgt.left+14-sx)+"px,"+(tgt.top+8-sy)+"px) scale(.5)";h.style.opacity=".2"})});
@@ -782,7 +919,7 @@ function gen(){
 function copy(a){return a.map(function(t){return t.slice()})}
 var cmT=null;
 function load(t){
-  tubes=copy(t);hist=[];sel=-1;moves=0;added=false;won=false;H=hcount();rev=0;lastPour=null;lastDone=null;lost=false;
+  stopCd();tubes=copy(t);hist=[];sel=-1;moves=0;added=false;won=false;H=hcount();rev=0;lastPour=null;lastDone=null;lost=false;
   $("next").hidden=true;
   clearTimeout(cmT);$("cmsg").classList.remove("on");
   if(H){cmT=setTimeout(function(){var c=$("cmsg");c.textContent="가려진 병이 있어요.\n병 하나를 완성하면 열려요.";c.style.whiteSpace="pre-line";c.classList.add("on");cmT=setTimeout(function(){c.classList.remove("on")},2400)},1800)}
@@ -1015,7 +1152,7 @@ var STUCKLIM=60000;
 function stuckNow(){
   if(won||lost||busy)return;
   lost=true;streak=0;sel=-1;stuckFail=true;$("msg").textContent="";draw();
-  setTimeout(function(){failShow()},600);
+  startCd();
 }
 function deepStuck(){
   var key=JSON.stringify(tubes)+"#"+rev;
@@ -1027,7 +1164,7 @@ function deepStuck(){
 }
 function upRev(){var d=tubes.filter(isDone).length;if(H&&rev<H&&d>rev){var pr=rev;rev=Math.min(H,d);opened=[];for(var oi=pr;oi<rev;oi++)opened.push(LKA[oi]);setTimeout(whoosh,80);$("msg").textContent="가려진 병이 열렸어요!"}}
 
-function refreshCnt(){try{$("ucnt").textContent=undos;$("bcnt").textContent=bottles;$("undo").disabled=undos<1||!hist.length||won||lost;$("addbot").disabled=bottles<1||won||lost}catch(e){}}
+function refreshCnt(){try{$("ucnt").textContent=undos;$("bcnt").textContent=bottles;$("undo").disabled=undos<1||!hist.length||won||(lost&&!cdOn);$("addbot").disabled=bottles<1||won||(lost&&!cdOn)}catch(e){}}
 var pendRw=null;function stageReward(){pendRw={u:0,b:0};var t=[];if(level%5===0){undos++;pendRw.u=1;t.push("되돌리기+1")}if(level%10===0){bottles++;pendRw.b=1;t.push("빈 병+1")}if(!t.length){pendRw=null;return ""}saveUn();saveBt();refreshCnt();return " · 🎁 "+t.join(", ")}
 function newLevel(){tapQ.length=0;try{$("gbg").className="s"+seasonOf(level)}catch(e){}if(bgmStarted)seaSet(seasonOf(level),false);pouring=false;ghostIdx=-1;var r=gen();LKA=genLK.slice();start=r;load(start);refreshCnt()}
 function peek(t){return t.length?t[t.length-1]:-1}
@@ -1160,8 +1297,8 @@ function draw(){
     b.appendChild(d);
   });
   $("lv").textContent=level;$("mv").textContent=moves;
-  $("undo").disabled=undos<1||!hist.length||won||lost;$("ucnt").textContent=undos;
-  $("addtube").disabled=added||won||lost;$("addbot").disabled=bottles<1||won||lost;$("bcnt").textContent=bottles;
+  $("undo").disabled=undos<1||!hist.length||won||(lost&&!cdOn);$("ucnt").textContent=undos;
+  $("addtube").disabled=added||won||lost;$("addbot").disabled=bottles<1||won||(lost&&!cdOn);$("bcnt").textContent=bottles;
   lastPour=null;lastDone=null;opened=[];
   try{fitBoard()}catch(e){}
 }
@@ -1197,6 +1334,7 @@ function solve(start0,rev0,HH,limit,lka){
     if(seen[key])return false;seen[key]=true;
     var list=[],emptySeen=false;
     for(var a=0;a<ts.length;a++){
+      emptySeen=false;
       if(!ts[a].length||lk(a,rv))continue;
       var color=ts[a][ts[a].length-1],run=1;
       for(var q=ts[a].length-2;q>=0&&ts[a][q]===color;q--)run++;
@@ -1235,7 +1373,7 @@ $("addtube").onclick=function(){
   if(!move){
     lost=true;streak=0;sel=-1;
     $("msg").textContent="더 이상 옮길 수 있는 병이 없어요. 실패!";
-    draw();failShow();
+    stuckFail=true;draw();startCd();
     return;
   }
   hist.push({t:copy(tubes),r:rev,ad:added});
@@ -1267,7 +1405,9 @@ $("undo").onclick=function(){if(pouring)return;
 };
 
 $("reset").onclick=function(){if(pouring)return;
-  if(won||lost||busy)return;
+  if(won||(lost&&!cdOn)||busy)return;
+  if(!hpUse())return;
+  if(cdOn){stopCd();lost=false;stuckFail=false}
   sel=-1;
   transition(function(){streak=0;newLevel()},false);
 };
@@ -1289,10 +1429,11 @@ $("snd").onclick=function(){
 })();
 $("retry").onclick=function(){
   if(busy)return;
+  if(!hpUse())return;
   transition(function(){streak=0;newLevel()},true);
 };
 
-showCoins(0);
+showCoins(0);try{hpLoad()}catch(e){}
 var st=$("stage");
 function transition(fn,closed,noLabel){
   if(busy)return;busy=true;
@@ -1317,9 +1458,11 @@ function curtainsOpen(){
     }
   },715);
 }
+function placeTease(show){try{var t=$("tease"),vs=document.querySelectorAll(".fl .cry"),sv=null;for(var i=0;i<vs.length;i++){if(getComputedStyle(vs[i]).display!=="none")sv=vs[i]}if(!sv)return;var r=sv.getBoundingClientRect(),cat=sv.classList.contains("cat");t.style.top=(r.top+r.height*(cat?0.70:0.58))+"px";t.style.left=(r.left+r.width*(cat?0.5:0.5))+"px";if(show){t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop")}}catch(e){}}
 function failShow(){
   if(!lost||busy)return;
   busy=true;
+  window.__fk=1;st.classList.add("fcat");var TZ=["머리가 생각보다 안 좋으시네요...","이 정도는 눈 감고도 푸는데? 메롱~","어머, 또 막혔네요? 천천히 하세요~ 천천히~","힌트 드릴까요? 싫어요~ 메롱!","고양이도 푸는 걸 못 푸셨다고요? ㅋㅋ"];var ti;do{ti=Math.floor(Math.random()*TZ.length)}while(ti===window.__tz&&TZ.length>1);window.__tz=ti;try{$("tease").textContent=TZ[ti]}catch(e){}$("tease").classList.remove("pop");setTimeout(function(){placeTease(false)},60);setTimeout(function(){placeTease(true)},1700);
   try{if(soundOn&&AC)swoosh()}catch(e){}
   st.classList.remove("open","gone","sshow","first");
   void st.offsetWidth;
@@ -1355,7 +1498,7 @@ function saveProfs(){try{localStorage.setItem("jw_profiles",JSON.stringify(profi
 function rd(id,k){try{return parseInt(localStorage.getItem("jw_"+id+"_"+k))||0}catch(e){return 0}}
 function applyProfile(id){
   PID=id;var p=profiles.filter(function(x){return x.id===id})[0];
-  coins=rd(id,"coins");undos=rd(id,"undos");bottles=rd(id,"bottles");cleared=Math.min(TOTAL,rd(id,"cleared"));
+  coins=rd(id,"coins");try{hpLoad()}catch(e){}undos=rd(id,"undos");bottles=rd(id,"bottles");cleared=Math.min(TOTAL,rd(id,"cleared"));
   $("seth").textContent="설정 · "+(p?p.name:"");
   showCoins(0);level=unlocked();catAt=0;dareShow(true);renderMap();scrollCur(false);newLevel();
 }
@@ -1365,7 +1508,7 @@ function drawProfs(){
   profiles.forEach(function(p){
     var row=document.createElement("div");row.className="prow";
     var info=document.createElement("div");info.className="pi";info.innerHTML="";info.innerHTML='<svg class="ph" viewBox="1 4 58 38" aria-hidden="true"><path d="M44 46 Q58 44 55 30 Q54 24 49 27" fill="none" stroke="#f2a24a" stroke-width="6" stroke-linecap="round"/><ellipse cx="30" cy="44" rx="17" ry="12" fill="#f6b45c"/><ellipse cx="30" cy="48" rx="9" ry="6" fill="#fff2dd"/><ellipse cx="19" cy="55" rx="5" ry="3.5" fill="#f6b45c"/><ellipse cx="41" cy="55" rx="5" ry="3.5" fill="#f6b45c"/><path d="M12 22 L14 6 L25 15Z" fill="#f6b45c"/><path d="M48 22 L46 6 L35 15Z" fill="#f6b45c"/><path d="M15 19 L16 10 L22 15Z" fill="#ffb3c8"/><path d="M45 19 L44 10 L38 15Z" fill="#ffb3c8"/><ellipse cx="30" cy="26" rx="19" ry="16" fill="#f6b45c"/><path d="M30 11 L30 17M23 12 L25 17M37 12 L35 17" stroke="#d98a34" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="22.5" cy="26" rx="3" ry="3.6" fill="#2b1a1a"/><ellipse cx="37.5" cy="26" rx="3" ry="3.6" fill="#2b1a1a"/><circle cx="23.4" cy="24.6" r="1.1" fill="#fff"/><circle cx="38.4" cy="24.6" r="1.1" fill="#fff"/><ellipse cx="16" cy="32" rx="3.5" ry="2.2" fill="#ff9db8" opacity=".7"/><ellipse cx="44" cy="32" rx="3.5" ry="2.2" fill="#ff9db8" opacity=".7"/><path d="M28 31 L32 31 L30 33.5Z" fill="#e0457f"/><path d="M30 33.5 Q27 37 24 35 M30 33.5 Q33 37 36 35" stroke="#7a3b2b" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M10 29 L2 27 M10 33 L2 34 M50 29 L58 27 M50 33 L58 34" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>';var nm=document.createElement("span");nm.textContent=p.name;info.appendChild(nm);
-    var sm=document.createElement("small");sm.textContent="스테이지 "+Math.min(TOTAL,rd(p.id,"cleared")+1)+" · 💗 "+rd(p.id,"coins");info.appendChild(sm);
+    var sm=document.createElement("small");sm.textContent="스테이지 "+Math.min(TOTAL,rd(p.id,"cleared")+1)+" · 🪙 "+rd(p.id,"coins");info.appendChild(sm);
     var go=document.createElement("button");go.type="button";go.textContent="이어하기";
     go.onclick=function(){applyProfile(p.id);enterGame()};
     var del=document.createElement("button");del.type="button";del.className="del";del.textContent="🗑";
@@ -1675,6 +1818,7 @@ function scrollCur(smooth){
 function onNode(n,b){
   if(busy)return;
   if(n>unlocked()){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");popTone(false);toast("🔒 앞 스테이지를 먼저 클리어하세요!");return}
+  if(!hpUse())return;
   try{ac()}catch(e){}
   transition(function(){level=n;newLevel();document.body.classList.remove("inmap");refreshCnt()},false);
 }
@@ -1793,28 +1937,30 @@ $("map").addEventListener("scroll",seasonChip,{passive:true});
 $("tomap").onclick=function(){if(busy||won)return;transition(function(){showMap()},false,true)};
 var rzT;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(function(){if(document.body.classList.contains("inmap")){var t=$("map").scrollTop;renderMap();$("map").scrollTop=t}},250)});
 
-var PRICES={undo:5,bottle:10},item='undo',qty=1,JAR='<svg class="jar%S" viewBox="0 0 60 76"><rect x="20" y="2" width="20" height="10" rx="3" fill="#8a5a1e"/><rect x="8" y="10" width="44" height="62" rx="14" fill="#ffffff55" stroke="#f3e9d2" stroke-width="3"/><g transform="translate(13 22) scale(1.4)" fill="none" stroke="#ff5f9a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4.5L20 15"/><path d="M20 20v-5h-5"/></g><rect x="14" y="52" width="32" height="14" rx="6" fill="#ff5f9a88"/></svg>';
+var PRICES={undo:5,bottle:10,heart:5},item='undo',qty=1,JAR='<svg class="jar%S" viewBox="0 0 60 76"><rect x="20" y="2" width="20" height="10" rx="3" fill="#8a5a1e"/><rect x="8" y="10" width="44" height="62" rx="14" fill="#ffffff55" stroke="#f3e9d2" stroke-width="3"/><g transform="translate(13 22) scale(1.4)" fill="none" stroke="#ff5f9a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4.5L20 15"/><path d="M20 20v-5h-5"/></g><rect x="14" y="52" width="32" height="14" rx="6" fill="#ff5f9a88"/></svg>';
 function say(m){$("bub").textContent=m}
+var HJAR_PENDING=true;
 var BJAR='<svg class="jar tall%S" viewBox="0 0 58 126"><rect x="16" y="1" width="26" height="9" rx="3" fill="#fff" stroke="#e0b030" stroke-width="2"/><rect x="18" y="10" width="22" height="4" fill="#ffffff66"/><path d="M19 14h20v14c0 7 14 9 14 26v58q0 10-10 10H15q-10 0-10-10V54c0-17 14-19 14-26z" fill="#ffffff3a" stroke="#f3e9d2" stroke-width="3"/><path d="M12 58v50" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M29 66v28M15 80h28" stroke="#7ee08a" stroke-width="6" stroke-linecap="round"/></svg>';
 var UJAR='<svg class="jar tall%S" viewBox="0 0 58 126"><rect x="16" y="1" width="26" height="9" rx="3" fill="#fff" stroke="#e0b030" stroke-width="2"/><rect x="18" y="10" width="22" height="4" fill="#ffffff66"/><path d="M19 14h20v14c0 7 14 9 14 26v58q0 10-10 10H15q-10 0-10-10V54c0-17 14-19 14-26z" fill="#ffffff3a" stroke="#f3e9d2" stroke-width="3"/><path d="M12 58v50" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><g transform="translate(11 62) scale(1.5)" fill="none" stroke="#ff5f9a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 00-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0014 4.5L20 15"/><path d="M20 20v-5h-5"/></g></svg>';
+var HJAR=UJAR.replace(/<g transform="translate\(11 62\)[\s\S]*<\/g>/,'<clipPath id="hjc"><path d="M19 14h20v14c0 7 14 9 14 26v58q0 10-10 10H15q-10 0-10-10V54c0-17 14-19 14-26z"/></clipPath><g clip-path="url(#hjc)"><rect x="0" y="48" width="58" height="80" fill="#ff9cc8"/><rect x="0" y="48" width="58" height="5" fill="#ffc4de"/><path d="M0 52q7-5 14 0t14 0t14 0t14 0V56H0z" fill="#ffb0d3"/></g><path transform="translate(9 62) scale(.8)" d="'+HEART+'" fill="#e0357b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path transform="translate(9 62) scale(.8)" d="M12 14c0-3 3-5 6-4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>');
 function shopUpd(){
   var nm=item==="undo"?"되돌리기":"빈 물병";
   
   $("ownn").textContent=undos;$("ownb").textContent=bottles;
   var g=$("goods");
-  g.innerHTML='<button type="button" class="gi" data-i="undo">'+UJAR.replace("%S","")+'<span class="pr">💗 '+PRICES.undo+'</span></button><button type="button" class="gi" data-i="bottle">'+BJAR.replace("%S","")+'<span class="pr">💗 '+PRICES.bottle+'</span></button>';
+  g.innerHTML='<button type="button" class="gi" data-i="heart">'+HJAR.replace("%S","")+'<span class="pr">🪙 '+PRICES.heart+'</span></button><button type="button" class="gi" data-i="undo">'+UJAR.replace("%S","")+'<span class="pr">🪙 '+PRICES.undo+'</span></button><button type="button" class="gi" data-i="bottle">'+BJAR.replace("%S","")+'<span class="pr">🪙 '+PRICES.bottle+'</span></button>';
   Array.prototype.forEach.call(g.querySelectorAll(".gi"),function(b){b.onclick=function(){buyItem(b.dataset.i,b)}});
-  $("undo").disabled=undos<1||!hist.length||won||lost;$("ucnt").textContent=undos;
+  $("undo").disabled=undos<1||!hist.length||won||(lost&&!cdOn);$("ucnt").textContent=undos;
 }
 function openShop(){
-  qty=1;item="undo";say("어서 오게! 되돌리기는 5, 빈 물병은 하트 10개라네.");shopUpd();
+  qty=1;item="undo";say("어서 오게! 하트 5, 되돌리기 5, 빈 물병 10, 모두 금화라네.");shopUpd();
   document.body.classList.add("inshop");
 }
 function closeShop(){document.body.classList.remove("inshop")}
-$("gshop").onclick=function(){if(busy||won)return;try{ac()}catch(e){}if(lost){if(st.classList.contains("fshow"))transition(openShop,true,true);return}transition(openShop,false,true)};
+$("gshop").onclick=function(){if(busy||won)return;try{ac()}catch(e){}if(lost&&!cdOn){if(st.classList.contains("fshow"))transition(openShop,true,true);return}transition(openShop,false,true)};
 $("shopbtn").onclick=function(){if(busy)return;try{ac()}catch(e){}transition(openShop,false,true)};
 $("shopback").onclick=function(){if(busy)return;
-  if(lost){
+  if(lost&&!cdOn){
     busy=true;try{if(soundOn&&AC)swoosh()}catch(e){}
     st.classList.remove("open","gone");void st.offsetWidth;st.classList.add("in");
     setTimeout(function(){closeShop();
@@ -1825,11 +1971,12 @@ $("shopback").onclick=function(){if(busy)return;
 function flashItem(it){var g=document.querySelector('.gi[data-i="'+it+'"]');if(!g)return;g.classList.remove("flash");void g.offsetWidth;g.classList.add("flash");setTimeout(function(){g.classList.remove("flash")},700)}
 function buyItem(it,el){
   item=it;var cost=PRICES[it];flashItem(it);
-  if(coins<cost){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");popTone(false);say("하트가 모자라구먼! "+(cost-coins)+"개 더 모아오게나.");return}
-  var gr=el.getBoundingClientRect(),mn=document.createElement("div");mn.className="minus1";mn.textContent="-💗"+cost;mn.style.left=(gr.left+gr.width/2)+"px";mn.style.top=(gr.top+10)+"px";document.body.appendChild(mn);setTimeout(function(){mn.remove()},1400);
-  var cb=$("coins");try{cb.classList.remove("hit");void cb.offsetWidth;cb.classList.add("hit");setTimeout(function(){cb.classList.remove("hit")},700)}catch(e){}
-  var nm2=it==="undo"?"되돌리기":"빈 물병";
-  coins-=cost;if(it==="undo"){undos++;saveUn()}else{bottles++;saveBt()}showCoins(0);
+  if(it==="heart"){hpSync();if(hp>=HPMAX){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");popTone(false);say("하트가 이미 가득하구먼! 쓰고 나서 또 오게나.");return}}
+  if(coins<cost){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");popTone(false);say("금화가 모자라구먼! "+(cost-coins)+"개 더 모아오게나.");return}
+  var gr=el.getBoundingClientRect(),mn=document.createElement("div");mn.className="minus1";mn.textContent="-🪙"+cost;mn.style.left=(gr.left+gr.width/2)+"px";mn.style.top=(gr.top+10)+"px";document.body.appendChild(mn);setTimeout(function(){mn.remove()},1400);
+  var cb=$("gold");try{cb.classList.remove("hit");void cb.offsetWidth;cb.classList.add("hit");setTimeout(function(){cb.classList.remove("hit")},700)}catch(e){}
+  var nm2=it==="undo"?"되돌리기":(it==="heart"?"하트":"빈 물병");
+  coins-=cost;if(it==="undo"){undos++;saveUn()}else if(it==="heart"){hp=Math.min(HPMAX,hp+1);if(hp>=HPMAX)hpt=0;hpSave();hpShow();var hb=$("coins");hb.classList.remove("chg");void hb.offsetWidth;hb.classList.add("chg")}else{bottles++;saveBt()}showCoins(0);
   try{ac();playDiriring(0)}catch(e){}
   say("고맙네! "+nm2+" 1개, 잘 쓰게나. 또 오게!");shopUpd();flashItem(it);
 }
@@ -1841,11 +1988,38 @@ $("mface").addEventListener("click",function(){
   var mv=$("merch"),rc=$("mface").getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height*0.55;
   mv.classList.remove("hug");void mv.getBoundingClientRect();mv.classList.add("hug");
   setTimeout(function(){mv.classList.remove("hug")},1500);
-  say("허허, 옜다! 손하트 뿅~ 하트 1개를 주마.");
+  say("허허, 옜다! 금화 1개를 주마.");
   popTone(true);
-  for(var i=0;i<(fast?2:6);i++){var p=document.createElement("span");p.className="puff";p.textContent=i%2?"💖":"💗";p.style.left=(cx+20+Math.random()*50)+"px";p.style.top=(cy-30+Math.random()*30)+"px";p.style.setProperty("--dx",((Math.random()-.3)*50)+"px");p.style.animationDelay=(i*0.07)+"s";document.body.appendChild(p);(function(p){setTimeout(function(){p.remove()},1400)})(p)}
+  for(var i=0;i<(fast?2:6);i++){var p=document.createElement("span");p.className="puff";p.textContent=i%2?"✨":"🪙";p.style.left=(cx+20+Math.random()*50)+"px";p.style.top=(cy-30+Math.random()*30)+"px";p.style.setProperty("--dx",((Math.random()-.3)*50)+"px");p.style.animationDelay=(i*0.07)+"s";document.body.appendChild(p);(function(p){setTimeout(function(){p.remove()},1400)})(p)}
   gainCoins(1,cx,cy);
 });
+
+var cdOn=false,cdLeft=0,cdTick=null,cdTotal=60,cdWig=0;
+function cdPlace(){try{var r=$("undo").getBoundingClientRect();$("cdw").style.top=Math.max(120,r.top-92)+"px"}catch(e){}}
+function cdText(){var hasU=undos>0&&hist.length,hasB=bottles>0;$("cdt2").textContent=(hasU||hasB)?"막혔어요! 아이템을 써보세요":"막혔어요! 상점에서 아이템을 사세요"}
+function cdDraw(){$("cdn").textContent=cdLeft;$("cdw").style.setProperty("--p",(cdLeft/cdTotal*100)+"%");cdText()}
+$("cdgive").onclick=function(){if(!cdOn||busy)return;stopCd();failShow()};
+function startCd(){
+  if(cdOn)return;cdOn=true;cdLeft=cdTotal;cdWig=0;
+  $("cdw").hidden=false;$("cdi").hidden=false;document.querySelector(".info").classList.add("stk");document.body.classList.add("stkon");cdPlace();cdDraw();refreshCnt();
+  clearInterval(cdTick);
+  cdTick=setInterval(function(){
+    if(!cdOn){clearInterval(cdTick);return}
+    if(document.body.classList.contains("inmap")){stopCd();return}
+    if(document.body.classList.contains("inshop")||busy||!$("setm").hidden)return;
+    cdLeft--;cdWig++;
+    if(cdLeft<=0){var go=true;stopCd();go&&failShow();return}
+    cdDraw();
+    if(cdWig>=10){cdWig=0;var a=[$("undo"),$("addbot")];a.forEach(function(b){if(!b.disabled){b.classList.remove("dg");void b.offsetWidth;b.classList.add("dg")}});try{if(soundOn&&AC)popTone(true)}catch(e){}}
+  },1000);
+}
+function stopCd(){
+  if(!cdOn&&$("cdw").hidden)return;
+  cdOn=false;clearInterval(cdTick);$("cdw").hidden=true;$("cdi").hidden=true;document.querySelector(".info").classList.remove("stk");document.body.classList.remove("stkon");
+  try{$("undo").classList.remove("dg");$("addbot").classList.remove("dg")}catch(e){}
+  try{refreshCnt()}catch(e){}
+}
+["undo","addbot"].forEach(function(id){$(id).addEventListener("click",function(){if(cdOn&&!this.disabled){stopCd();lost=false;stuckFail=false}},true)});
 function failResume(fn){
   if(busy)return;
   lost=false;stuckFail=false;fn();
@@ -1878,16 +2052,16 @@ function flowerDrop(){
   f.style.left=(24+Math.random()*(innerWidth-110))+"px";
   f.style.setProperty("--d",(7+Math.random()*3).toFixed(1)+"s");
   var done=false;
-  function take(e){if(done)return;done=true;if(e)e.stopPropagation();
-    var r=f.getBoundingClientRect();f.classList.add("pop");if($("stage").classList.contains("first")){setTimeout(function(){f.remove()},300);return}var pl=document.createElement("div");pl.className="plus1";pl.textContent="💗 +1";var cx=e&&e.clientX!=null?e.clientX:r.left+r.width/2,cy=e&&e.clientY!=null?e.clientY:r.top+r.height/2;pl.style.left=cx+"px";pl.style.top=(cy-20)+"px";document.body.appendChild(pl);setTimeout(function(){pl.remove()},1200);
-    try{gainCoins(1,cx,cy)}catch(x){}
+  function take(e){if(done)return;done=true;if(e)e.stopPropagation();hpSync();var kind=(hp<HPMAX&&Math.random()<.5)?"h":"g";
+    var r=f.getBoundingClientRect();f.classList.add("pop");if($("stage").classList.contains("first")){setTimeout(function(){f.remove()},300);return}var pl=document.createElement("div");pl.className="plus1";pl.textContent=(kind==="h"?"💗 +1":"🪙 +1");var cx=e&&e.clientX!=null?e.clientX:r.left+r.width/2,cy=e&&e.clientY!=null?e.clientY:r.top+r.height/2;pl.style.left=cx+"px";pl.style.top=(cy-20)+"px";document.body.appendChild(pl);setTimeout(function(){pl.remove()},1200);
+    try{if(kind==="h")gainHeart(cx,cy);else gainCoins(1,cx,cy)}catch(x){}
     setTimeout(function(){f.remove()},300)}
   f.addEventListener("pointerdown",take);
   f.addEventListener("animationend",function(e){if(e.animationName==="bfall")f.remove()});
   document.body.appendChild(f);
 }
 
-(function(){var cn=$("cn"),cb=$("coins");function f(){var n=String(cn.textContent||"").length;cb.setAttribute("data-d",Math.min(6,Math.max(3,n)))}
+(function(){var cn=$("gn"),cb=$("gold");function f(){var n=String(cn.textContent||"").length;cb.setAttribute("data-d",Math.min(6,Math.max(3,n)))}
 try{new MutationObserver(f).observe(cn,{childList:true,characterData:true,subtree:true})}catch(e){}f()})();
 flowerNext();
 window.__flower=flowerDrop;
