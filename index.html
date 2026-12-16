@@ -505,7 +505,7 @@ body.inmap #msg,body.inshop #msg{display:none}
   <div class="cur l"></div>
   <div class="cur r"></div>
   <div class="val"></div>
-  <div id="tbg"></div><div id="ver">ver 1.03</div>
+  <div id="tbg"></div><div id="ver">ver 1.04</div>
   <div class="ttl"><h2>진원이를 위한<br>물병 게임</h2><div id="prof"><input id="pname" maxlength="8" placeholder="이름을 적어주세요" autocomplete="off"><button type="button" class="b p" id="newp">NEW GAME</button><div id="pmsg"></div><div id="plist"></div></div></div>
   <div class="stg"><h2 id="stgn">스테이지 1</h2></div>
   <div class="fl"><div class="ft">FAIL</div>
@@ -592,6 +592,28 @@ body.inmap #msg,body.inshop #msg{display:none}
 .rwhit{animation:rwhit .4s ease-out}@keyframes rwhit{50%{transform:scale(1.25);filter:brightness(1.5)}}
 #rwd button:active{transform:translateY(3px);box-shadow:0 1px 0 #d0457f}
 </style>
+<style>
+#rbtn{position:fixed;left:12px;top:calc(88px + env(safe-area-inset-top,0px));z-index:55;width:60px;height:60px;border-radius:50%;border:3px solid #fff;background:linear-gradient(#ffd1e6,#ff9cc8);box-shadow:0 4px 0 #d0457f,0 6px 14px #0005;font-size:1.9rem;line-height:1;padding:0;cursor:pointer;display:none}
+body.inmap:not(.inshop) #rbtn{display:block}
+#rbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #d0457f}
+#rk{position:fixed;inset:0;z-index:96;background:rgba(50,20,60,.62);display:flex;align-items:center;justify-content:center}
+#rk[hidden]{display:none}
+#rk .win{width:min(88vw,340px);max-height:84vh;display:flex;flex-direction:column;background:#fff7fb;border:4px solid #ffc2dc;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px #0006;animation:rwpop .35s cubic-bezier(.2,1.4,.4,1)}
+#rk .tt{background:linear-gradient(#ffc2dc,#ff9cc8);color:#8a1f55;text-shadow:0 1px 0 #ffe3f0;font-weight:900;font-size:1.15rem;padding:10px;text-align:center;flex:none}
+#rklist{overflow:auto;padding:10px 12px;flex:1;min-height:120px}
+.rkrow{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;background:linear-gradient(#fff,#ffeef6);border:2px solid #ffd1e6;border-radius:14px;color:#8a3b61;font-weight:800}
+.rkrow.me{background:linear-gradient(#fff3b8,#ffe07a);border-color:#ffc23d}
+.rkn{width:34px;text-align:center;font-size:1.25rem;flex:none}
+.rknm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkst{flex:none;color:#e0488f;font-size:.95rem}
+.rkmsg{text-align:center;color:#a8456f;font-weight:800;padding:34px 10px;line-height:1.6}
+#rk button.rkre,#rk .rkclose{display:block;margin:10px auto 14px;border:0;border-radius:999px;padding:9px 40px;font-size:1.05rem;font-weight:900;color:#fff;background:linear-gradient(#ffc2dc,#ff6aa9);box-shadow:0 4px 0 #d0457f;cursor:pointer;font-family:inherit;flex:none}
+#rk .rkclose{margin:8px auto 16px}
+#rk button.rkre{margin:0 auto 14px}
+</style>
+<button type="button" id="rbtn" aria-label="랭킹">🏆</button>
+<div id="rk" hidden><div class="win"><div class="tt">🏆 랭킹</div><div id="rklist"></div><button type="button" class="rkclose">닫기</button></div></div>
+<script>(function(){})();</script>
 <div id="rwd" hidden><div class="win"><div class="tt">🎁 클리어 선물</div><div class="it"></div><div class="tx"></div><button type="button">확인</button></div></div>
 <div id="clr" hidden><div class="ct">CLEAR!</div>
 <svg viewBox="0 0 260 200" aria-hidden="true">
@@ -1366,7 +1388,37 @@ $("chprof").onclick=function(){location.reload()};
 
 var SEA=[{k:"spring",n:"봄",e:"🌸",d:["🌸","🌸","🌷"]},{k:"summer",n:"여름",e:"☀️",d:["🫧","🫧","🌊"]},{k:"autumn",n:"가을",e:"🍁",d:["🍁","🍂","🍂"]},{k:"winter",n:"겨울",e:"❄️",d:["❄️","❄️","❅"]}];
 var ROW=82,TOTAL=300,NSEC=12,cleared=0;try{cleared=Math.min(TOTAL,parseInt(localStorage.getItem(pk("cleared")))||0)}catch(e){}
-function saveCl(){try{localStorage.setItem(pk("cleared"),cleared)}catch(e){}}
+function saveCl(){try{localStorage.setItem(pk("cleared"),cleared)}catch(e){}try{pushScore()}catch(e){}}
+/* ===== 랭킹 (Supabase) ===== */
+var SBU="https://dbgqbssnimyybvtoxkgb.supabase.co",SBK="sb_publishable_ncPx_Iz1AbEsAzj2X5-A2Q_VnxRIE70";
+function devId(){try{var d=localStorage.getItem("jw_dev");if(!d){d=(Math.random().toString(36).slice(2)+Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,24);localStorage.setItem("jw_dev",d)}return d}catch(e){return "tmp"+Math.random().toString(36).slice(2,14)}}
+function myName(){var n="";profiles.forEach(function(p){if(p.id===PID)n=p.name});return String(n||"플레이어").slice(0,12)}
+function myUid(){return devId()+"_"+PID}
+function sbHead(){return {"apikey":SBK,"Authorization":"Bearer "+SBK,"Content-Type":"application/json"}}
+var pushT=null;
+function pushScore(){return new Promise(function(res){if(!PID||cleared<1){res();return}clearTimeout(pushT);pushT=setTimeout(function(){fetch(SBU+"/rest/v1/rpc/submit_score",{method:"POST",headers:sbHead(),body:JSON.stringify({p_uid:myUid(),p_name:myName(),p_stage:cleared})}).then(function(){res()},function(){res()})},300)})}
+function openRank(){
+  var w=$("rk"),box=$("rklist");w.hidden=false;box.innerHTML='<div class="rkmsg">불러오는 중…</div>';
+  var done=false;
+  function fail(){if(done)return;done=true;box.innerHTML='<div class="rkmsg">인터넷에 연결되면<br>랭킹을 볼 수 있어요</div><button type="button" class="rkre">다시 시도</button>';box.querySelector(".rkre").onclick=openRank}
+  var tm=setTimeout(fail,8000);
+  pushScore().then(function(){
+    return fetch(SBU+"/rest/v1/ranking?select=uid,name,stage&order=stage.desc,updated_at.asc&limit=30",{headers:sbHead()})
+  }).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
+    if(done)return;done=true;clearTimeout(tm);box.innerHTML="";
+    if(!rows.length){box.innerHTML='<div class="rkmsg">아직 기록이 없어요</div>';return}
+    var me=myUid(),found=false;
+    rows.forEach(function(r,i){
+      var d=document.createElement("div");d.className="rkrow"+(r.uid===me?" me":"");if(r.uid===me)found=true;
+      var n=document.createElement("span");n.className="rkn";n.textContent=i<3?["🥇","🥈","🥉"][i]:String(i+1);
+      var nm=document.createElement("span");nm.className="rknm";nm.textContent=r.name;
+      var st=document.createElement("span");st.className="rkst";st.textContent="스테이지 "+r.stage;
+      d.appendChild(n);d.appendChild(nm);d.appendChild(st);box.appendChild(d)});
+    if(!found&&cleared>0){var d=document.createElement("div");d.className="rkrow me";d.innerHTML='<span class="rkn">…</span><span class="rknm"></span><span class="rkst"></span>';d.children[1].textContent=myName()+" (나)";d.children[2].textContent="스테이지 "+cleared;box.appendChild(d)}
+  }).catch(function(){clearTimeout(tm);fail()});
+}
+function closeRank(){$("rk").hidden=true}
+$("rbtn").onclick=function(){try{clickSnd()}catch(e){}openRank()};document.querySelector("#rk .rkclose").onclick=closeRank;$("rk").addEventListener("click",function(e){if(e.target===this)closeRank()});
 function unlocked(){return Math.min(TOTAL,cleared+1)}
 var HEART="M24 44S4 31 4 17.5C4 9.6 10 5 16 5c3.6 0 6.5 1.8 8 4.6C25.5 6.8 28.4 5 32 5c6 0 12 4.6 12 12.5C44 31 24 44 24 44z";
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on")},1800)}
