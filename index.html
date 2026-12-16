@@ -614,7 +614,7 @@ body.stkon #undo:not(:disabled),body.stkon #addbot:not(:disabled){box-shadow:0 0
   <div class="cur l"></div>
   <div class="cur r"></div>
   <div class="val"></div>
-  <div id="tbg"></div><div id="ver">ver 1.14</div>
+  <div id="tbg"></div><div id="ver">ver 1.15</div>
   <div class="ttl"><h2>진원이를 위한<br>물병 게임</h2><div id="prof"><input id="pname" maxlength="8" placeholder="이름을 적어주세요" autocomplete="off"><button type="button" class="b p" id="newp">NEW GAME</button><div id="pmsg"></div><div id="plist"></div></div></div>
   <div class="stg"><h2 id="stgn">스테이지 1</h2></div>
   <div class="fl"><div class="ft">FAIL</div>
@@ -2013,7 +2013,7 @@ function openShop(){
   $("goods").innerHTML="";qty=1;item="undo";say("어서 오게! 하트 5, 되돌리기 5, 빈 물병 10, 모두 금화라네.");shopUpd();
   document.body.classList.add("inshop");
 }
-function closeShop(){document.body.classList.remove("inshop")}
+function closeShop(){document.body.classList.remove("inshop");try{refreshCnt()}catch(e){}}
 $("gshop").onclick=function(){if(busy||won)return;try{ac()}catch(e){}if(lost&&!cdOn){if(st.classList.contains("fshow"))transition(openShop,true,true);return}transition(openShop,false,true)};
 $("shopbtn").onclick=function(){if(busy)return;try{ac()}catch(e){}transition(openShop,false,true)};
 $("shopback").onclick=function(){if(busy)return;
