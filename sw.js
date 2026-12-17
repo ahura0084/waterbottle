@@ -1,6 +1,6 @@
-const VER="1.19";
-const CACHE="mulbyeong-v119";
-const SIZE=4694694;
+const VER="1.20";
+const CACHE="mulbyeong-v120";
+const SIZE=4710665;
 const FILES=["./","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"];
 async function tell(m){(await self.clients.matchAll({includeUncontrolled:true,type:"window"})).forEach(c=>c.postMessage(m))}
 async function fetchMain(c){
