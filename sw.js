@@ -1,6 +1,6 @@
-const VER="1.28";
-const CACHE="mulbyeong-v128";
-const SIZE=6655917;
+const VER="1.29";
+const CACHE="mulbyeong-v129";
+const SIZE=6656560;
 const FILES=["./","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"];
 async function tell(m){(await self.clients.matchAll({includeUncontrolled:true,type:"window"})).forEach(c=>c.postMessage(m))}
 async function fetchMain(c){
@@ -28,5 +28,6 @@ self.addEventListener("fetch",e=>{
   e.respondWith(fetch(e.request,{cache:"no-cache"}).then(r=>{
     if(r&&r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}
     return r
+
   }).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(h=>h||caches.match("index.html"))));
 });
